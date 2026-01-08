@@ -53,20 +53,22 @@ hardware.
 ### Hardware capabilities
 
 The capabilities byte is a bitfield indicating which hardware capabilities are
-present.
+present. The value has been observed to include 257, so it encodes more than a
+byte of values.
 
 The bits are interpreted according to this table:
 
 | Bit number | Hex mask | Capability |
 | --- | --- | --- |
-| 0 | `0x01` | VALID |
-| 1 | `0x02` | WIFI |
-| 2 | `0x04` | LPC_V1 (Supports TVOC and particles) |
-| 3 | `0x08` | Z_MOD (Supports TVOC sensor) |
-| 4 | `0x10` | TOF |
-| 5 | `0x20` | MIC |
-| 6 | `0x40` | EMF |
-| 7 | `0x80` | HOOD |
+| 0 | `0x0001` | VALID |
+| 1 | `0x0002` | WIFI |
+| 2 | `0x0004` | LPC_V1 (Supports TVOC and particles) |
+| 3 | `0x0008` | Z_MOD (Supports TVOC sensor) |
+| 4 | `0x0010` | TOF |
+| 5 | `0x0020` | MIC |
+| 6 | `0x0040` | EMF |
+| 7 | `0x0080` | HOOD |
+| 8 | `0x0100` | (unknown) |
 
 ### Mechanical variant
 
@@ -695,10 +697,11 @@ SET_DAY_STATISTICS_DAY command in DEVICE_COMMAND ("babe").
 #### temp_ambient_mean
 - **Unit:** °C
 - **Conversion:** temp = (raw * 0.01) - 50
+- **Description:** Average ambient temperature. A value of 0 indicates no data.
 
 #### rh_mean
 - **Unit:** %RH
-- **Conversion:** humidity = raw / 100
+- **Conversion:** humidity = raw / 100. A value of 0 indicates no data.
 
 ## Characteristic DCV_SENSOR_REPORT ("abd4")
 
