@@ -58,7 +58,7 @@ byte of values.
 
 The bits are interpreted according to this table:
 
-| Bit number | Hex mask | Capability |
+| Bit | Bit mask | Capability |
 | --- | --- | --- |
 | 0 | `0x0001` | VALID |
 | 1 | `0x0002` | WIFI |
@@ -377,7 +377,7 @@ While the app will cut this value at 100%, the value of this field can go above
 
 ### PCU errors bitfield values
 
-| Bit number | Hex mask | Error message |
+| Bit | Bit mask | Error message |
 | --- | --- | --- |
 | 0 | `0x0001` | Volt Meas |
 | 1 | `0x0002` | Cur Meas |
@@ -393,7 +393,7 @@ While the app will cut this value at 100%, the value of this field can go above
 
 ### Sensor errors bitfield values
 
-| Bit number | Hex mask | Error message |
+| Bit | Bit mask | Error message |
 | --- | --- | --- |
 | 0 | `0x0001` | Temp Sensor |
 | 1 | `0x0002` | TOF Sensor |
@@ -811,3 +811,572 @@ is active or enabled.
 #### sensor_side_ed
 - **Size:** 8 bit unsigned
 - **Description:** Sensor side energy detect (an RSSI-like metric).
+
+
+## Characteristic READ_SETTINGS ("dcba")
+
+READ_SETTINGS returns the device configuration as a raw byte array. The bytes
+have the following offsets and meanings. For some, but not all entries, more
+information about the meaning of each byte can be found below the table.
+
+| Offset | Configuration name |
+| --- | --- |
+| `0x00` | `RCL2_SETTINGS` |
+| `0x01` | `RCL2_CHANNELS` |
+| `0x02` | `RCL2_TX_POWER` |
+| `0x03` | `MIU_LOCK_PIN0` |
+| `0x04` | `BUTTON1_SHORTCUT` |
+| `0x05` | `BUTTON2_SHORTCUT` |
+| `0x06` | `EXTRA_MODES_1` |
+| `0x07` | `FIRST_TEST_DETECTED` |
+| `0x08` | `CHILD_LOCK` |
+| `0x09` | `STOVE_TIMER_BITMAP` |
+| `0x0a` | `HW_FLAGS_1` |
+| `0x0b` | `AUX_MODE` |
+| `0x0c` | `BLE_TX_POWER` |
+| `0x0d` | `MIU_LOCK_SETTINGS` |
+| `0x0e` | `OVEN_TIMER_BITMAP` |
+| `0x0f` | `ZMOD_STATUS` |
+| `0x10` | `CLOUD_STATUS` |
+| `0x11` | `MIU_LOCK_PIN1` |
+| `0x12` | `DEMO_MODE` |
+| `0x13` | `MIU_LOCK_PIN2` |
+| `0x14` | `LARGE_STOVE_DETECTED` |
+| `0x15` | `CURRENT_CAL` |
+| `0x16` | `CURRENT_LIMIT` |
+| `0x17` | `WATER_LIMIT` |
+| `0x18` | `CUR_INTEL_ENABLED` |
+| `0x19` | `LOCKED_CLOCK_START` |
+| `0x1a` | `STOVE_TYPE` |
+| `0x1b` | `GEN_INTEL_OPT` |
+| `0x1c` | `INDUCTION_OPT` |
+| `0x1d` | `CERAMIC_OPT` |
+| `0x1e` | `HA8_ALARM_SENS` |
+| `0x1f` | `LOCKED_CLOCK_END` |
+| `0x20` | `TILT_LOCKED` |
+| `0x21` | `TILT_LOCKED_PITCH` |
+| `0x22` | `TILT_LOCKED_ROLL` |
+| `0x23` | `TILT_TOLERANCE` |
+| `0x24` | `MIU_FT_STATE` |
+| `0x25` | `ACCEL_SENSOR_CONFIG` |
+| `0x26` | `BLE_SETTINGS` |
+| `0x27` | `EXTRA_MODES_2` |
+| `0x28` | `OVEN_CONNECTION_MODE` |
+| `0x29` | `SENSOR_HEIGHT_MANUAL_OVERRIDE` |
+| `0x2a` | `STOVE_WIDTH` |
+| `0x2b` | `INSTALLATION_GUIDE_DONE` |
+| `0x2c` | `FACTORY_RESET_DONE` |
+| `0x2d` | `LPC_MODE` |
+| `0x2e` | `LPC_CALIB1` |
+| `0x2f` | `LPC_CALIB12` |
+| `0x30` | `LPC_CALIB13` |
+| `0x31` | `LPC_CALIB14` |
+| `0x32` | `LPC_DATA_VERSION` |
+| `0x33` | `LPC_CALIB15` |
+| `0x34` | `LPC_CALIB5` |
+| `0x35` | `LPC_CALIB6` |
+| `0x36` | `LPC_CALIB7` |
+| `0x37` | `LPC_CALIB8` |
+| `0x38` | `LPC_CALIBSTATUS` |
+| `0x39` | `LPC_CALIB9` |
+| `0x3a` | `LPC_CALIB10` |
+| `0x3b` | `LPC_CALIB11` |
+| `0x3c` | `WIFI_HW_STATUS` |
+| `0x3d` | `WIFI_SEND_IMMEDIATELY` |
+| `0x3e` | `TIMEZONE_HOURS` |
+| `0x3f` | `WIFI_SETTINGS` |
+| `0x40` | `AQ_ALARMS_ENABLED` |
+| `0x41` | `AQAL_TEMP_MIN` |
+| `0x42` | `AQAL_TEMP_MAX` |
+| `0x43` | `AQAL_HUM_MIN` |
+| `0x44` | `AQAL_HUM_HYS` |
+| `0x45` | `AQAL_HUM_MAX` |
+| `0x46` | `AQAL_PM_25OK` |
+| `0x47` | `AQAL_PM_25MAX` |
+| `0x48` | `AQAL_ECO_2OK` |
+| `0x49` | `AQAL_ECO_2MAX` |
+| `0x4a` | `AQAL_TVOC_OK` |
+| `0x4b` | `AQAL_TVOC_MAX` |
+| `0x4c` | `SW_UPDATED_MAJOR` |
+| `0x4d` | `SW_UPDATED_MINOR` |
+| `0x4e` | `WIFI_TX_POWER` |
+| `0x4f` | `AQAL_TEMP_HYS` |
+| `0x50` | `HOOD_MOTOR1_SETTINGS` |
+| `0x51` | `HOOD_MOTOR2_SETTINGS` |
+| `0x52` | `HOOD_MOTOR_AUTO_STEP_COOKING_MIN_MAX` |
+| `0x53` | `HOOD_MOTOR_AUTO_STEP_AFTER_VENTILATION_MIN_MAX` |
+| `0x54` | `HOOD_MOTOR_AUTO_STEP_NO_COOKING_MIN_MAX` |
+| `0x55` | `HOOD_MOTOR_SPEED_COUNT` |
+| `0x56` | `HOOD_MOTOR1_SPEED0` |
+| `0x57` | `HOOD_MOTOR1_SPEED1` |
+| `0x58` | `HOOD_MOTOR1_SPEED2` |
+| `0x59` | `HOOD_MOTOR1_SPEED3` |
+| `0x5a` | `HOOD_MOTOR1_SPEED4` |
+| `0x5b` | `HOOD_MOTOR1_SPEED5` |
+| `0x5c` | `HOOD_MOTOR1_SPEED6` |
+| `0x5d` | `HOOD_MOTOR2_SPEED0` |
+| `0x5e` | `HOOD_MOTOR2_SPEED1` |
+| `0x5f` | `HOOD_MOTOR2_SPEED2` |
+| `0x60` | `HOOD_MOTOR2_SPEED3` |
+| `0x61` | `HOOD_MOTOR2_SPEED4` |
+| `0x62` | `HOOD_MOTOR2_SPEED5` |
+| `0x63` | `HOOD_MOTOR2_SPEED6` |
+| `0x64` | `HOOD_LIGHT_SETTING1` |
+| `0x65` | `HOOD_LIGHT_SETTING2` |
+| `0x66` | `HOOD_LIGHT_STEP_COUNT` |
+| `0x67` | `HOOD_STEP1_BRIGHTNESS` |
+| `0x68` | `HOOD_STEP2_BRIGHTNESS` |
+| `0x69` | `HOOD_STEP3_BRIGHTNESS` |
+| `0x6a` | `HOOD_STEP4_BRIGHTNESS` |
+| `0x6b` | `HOOD_STEP1_COLOR_TEMPERATURE` |
+| `0x6c` | `HOOD_STEP2_COLOR_TEMPERATURE` |
+| `0x6d` | `HOOD_STEP3_COLOR_TEMPERATURE` |
+| `0x6e` | `HOOD_STEP4_COLOR_TEMPERATURE` |
+| `0x6f` | `HOOD_LIGHT_AUTO_STEP_COOKING` |
+| `0x70` | `HOOD_LIGHT_AUTO_STEP_AFTER_VENTILATION` |
+| `0x71` | `HOOD_LIGHT_AUTO_STEP_HUMAN_ACTIVITY` |
+| `0x72` | `HOOD_LIGHT_AUTO_STEP_NONE` |
+| `0x73` | `HOOD_LIGHT_COLOR_TEMPERATURE_LOW` |
+| `0x74` | `HOOD_LIGHT_COLOR_TEMPERATURE_HIGH` |
+| `0x75` | `HOOD_LIGHT_HW_TYPE` |
+| `0x76` | `HOOD_LIGHT_PWM_FREQ` |
+| `0x77` | `HOOD_LIGHT_BOOST_FACTOR` |
+| `0x78` | `HOOD_VALVE_HW_TYPE` |
+| `0x79` | `HOOD_VALVE_OP_MODE` |
+| `0x7a` | `HOOD_VALVE_DRIVE_TIME_MAX_OPEN` |
+| `0x7b` | `HOOD_VALVE_DRIVE_TIME_MAX_CLOSE` |
+| `0x7c` | `HOOD_VALVE_OPEN_MOTOR_STEPS` |
+| `0x7d` | `HOOD_VALVE_ON_LIMIT` |
+| `0x7e` | `HOOD_VALVE_POST_LIMIT_DELAY` |
+| `0x80` | `HOOD_VALVE_CUR_LIMIT_CLOSE` |
+| `0x81` | `HOOD_VALVE_CUR_LIMIT_HYS` |
+| `0x82` | `HOOD_VALVE_VENTILATION_TIMEOUT` |
+| `0x83` | `HOOD_VALVE_BR_VENTILATION_TIMEOUT` |
+| `0x84` | `HOOD_VALVE_SETTINGS1` |
+| `0x85` | `HOOD_FAN_SENSITIVITY` |
+| `0x86` | `HOOD_FAN_RAMP_DOWN_SPEED` |
+| `0x87` | `HOOD_PIO_VERSION` |
+| `0x88` | `HOOD_HUMAN_PRESENCE_DELAY` |
+| `0x89` | `HOOD_HUMAN_PRESENCE_SENS` |
+| `0x8a` | `HOOD_HAND_WAVE_SENS` |
+| `0x8b` | `HOOD_SETTING_VERSION` |
+| `0x8c` | `HOOD_AUX_HW_TYPE` |
+| `0x8d` | `HOOD_AUX1_TRIGGERS` |
+| `0x8e` | `HOOD_AUX2_TRIGGERS` |
+| `0x8f` | `HOOD_AUX3_OPTO_TRIGGERS` |
+| `0x90` | `HOOD_AUX4_RELAY_TRIGGERS` |
+| `0x91` | `HOOD_AUX1_SETTINGS1` |
+| `0x92` | `HOOD_AUX2_SETTINGS1` |
+| `0x93` | `HOOD_AUX3_SETTINGS1` |
+| `0x94` | `HOOD_AUX4_SETTINGS1` |
+| `0x95` | `HOOD_AUX1_SETTINGS2` |
+| `0x96` | `HOOD_AUX2_SETTINGS2` |
+| `0x97` | `HOOD_AUX3_SETTINGS2` |
+| `0x98` | `HOOD_AUX4_SETTINGS2` |
+| `0x99` | `HOOD_MAIN_TYPE` |
+| `0x9a` | `HOOD_CH_FILTER_TIME_ADJ` |
+| `0x9b` | `HOOD_GREASE_FILTER_TIME_ADJ` |
+| `0x9c` | `HOOD_CH_FILTER_ZERODAY_HIGH` |
+| `0x9d` | `HOOD_CH_FILTER_ZERODAY_LOW` |
+| `0x9e` | `HOOD_GREASE_FILTER_ZERODAY_HIGH` |
+| `0x9f` | `HOOD_GREASE_FILTER_ZERODAY_LOW` |
+| `0xa0` | `HOOD_MOTOR_AQ_MODE` |
+| `0xa1` | `HOOD_MOTOR_AQ_PM_SPEED2` |
+| `0xa2` | `HOOD_MOTOR_AQ_PM_SPEED3` |
+| `0xa3` | `HOOD_MOTOR_AQ_PM_SPEED4` |
+| `0xa4` | `HOOD_MOTOR_AQ_TVOC_SPEED2` |
+| `0xa5` | `HOOD_MOTOR_AQ_TVOC_SPEED3` |
+| `0xa6` | `HOOD_MOTOR_AQ_TVOC_SPEED4` |
+| `0xa7` | `HOOD_MOTOR_AQ_NO_CO_PM_SPEED1` |
+| `0xa8` | `HOOD_MOTOR_AQ_NO_CO_PM_SPEED2` |
+| `0xa9` | `HOOD_MOTOR_AQ_NO_CO_PM_SPEED3` |
+| `0xaa` | `HOOD_MOTOR_AQ_NO_CO_PM_SPEED4` |
+| `0xab` | `HOOD_MOTOR_AQ_NO_CO_TVOC_SPEED1` |
+| `0xac` | `HOOD_MOTOR_AQ_NO_CO_TVOC_SPEED2` |
+| `0xad` | `HOOD_MOTOR_AQ_NO_CO_TVOC_SPEED3` |
+| `0xae` | `HOOD_MOTOR_AQ_NO_CO_TVOC_SPEED4` |
+| `0xaf` | `HOOD_MOTOR_AQ_NO_CO_HUM_SPEED2` |
+| `0xb0` | `HOOD_MOTOR_AQ_NO_CO_HUM_SPEED4` |
+| `0xb1` | `HOOD_MOTOR_AQ_AFTERVENT_PM` |
+| `0xb2` | `HOOD_MOTOR_AQ_AFTERVENT_TVOC` |
+| `0xb3` | `HOOD_MOTOR_AQ_SETTINGS3` |
+| `0xb4` | `HOOD_AUTO_MASTER_ENABLES` |
+| `0xb5` | `HOOD_AUTO_SETTINGS1` |
+| `0xb6` | `HOOD_AUTO_SETTINGS2` |
+| `0xb7` | `HOOD_AFTER_VENTILATION_MIN` |
+| `0xb8` | `HOOD_AFTER_VENTILATION_MAX` |
+| `0xb9` | `HOOD_GENERAL_SETTING1` |
+| `0xba` | `HOOD_GENERAL_SETTING2` |
+| `0xbb` | `HOOD_MOTOR_BOOST_TIME_LIMIT` |
+| `0xbc` | `HOOD_LIGHT_UI_BUTTON_STEP_SIZE` |
+| `0xbd` | `HOOD_MOTOR_UI_BUTTON_STEP_SIZE` |
+| `0xbe` | `HOOD_MOTOR_AIGAIN_MODE` |
+| `0xbf` | `HOOD_MOTOR_AIGAIN1` |
+| `0xc0` | `HOOD_MOTOR_AIGAIN2` |
+| `0xc1` | `HOOD_MOTOR_AIGAIN3` |
+| `0xc2` | `HOOD_MOTOR_AIGAIN4` |
+| `0xc3` | `HOOD_LOCK_PIN0` |
+| `0xc4` | `HOOD_LOCK_PIN1` |
+| `0xc5` | `HOOD_LOCK_PIN2` |
+| `0xc6` | `HOOD_LOCK_SETTINGS` |
+| `0xc7` | `HOOD_INSTALLATION_LOCKS` |
+| `0xc8` | `COUNT` |
+
+### Field details
+
+#### RCL2_CHANNELS
+- **Conversion:** primary_channel = `(raw >> 4) + 0x0b`, secondary_channel = `(raw & 0x0f) + 0x0b`
+- **Description:** PCU radio channel.
+
+#### RCL2_TX_POWER
+- **Description:** RCL2 transmit power (unit unknown).
+
+#### BUTTON1_SHORTCUT
+- **Description:** Shortcuts for button 1.
+
+| Value | Meaning |
+| --- | --- |
+| 0 | Disabled |
+| 160 | Frying fish (160°C) |
+
+#### BUTTON2_SHORTCUT
+- **Description:** Shortcuts for button 2.
+
+| Value | Meaning |
+| --- | --- |
+| 0 | Disabled |
+| 175 | Frying a vegan steak (175°C) |
+| 190 | Frying a steak (190°C) |
+
+#### EXTRA_MODES_1
+- **Description:** Bitfield for extra modes.
+
+Bit `0x02`: Use LDS for PCU shutdown.
+
+#### FIRST_TEST_DETECTED
+- **Description:** PCU first test done flag.
+
+The first test is done when this is non-zero.
+
+#### CHILD_LOCK
+- **Description:** Bitfield for automatic child lock and extra restrictions
+
+| Bit | Bit mask | Meaning |
+| --- | --- | --- |
+| 0 | `0x01` | Auto-lock enabled |
+| 1 | `0x02` | Button 1 Toggles Child Lock |
+| 2 | `0x04` | Extra restriction (CL Seq) |
+| 3 | `0x08` | Extra restriction (AR Seq) |
+| 4 | `0x10` | Extra restriction (CL SWB) |
+| 5 | `0x20` | Extra restriction (AR SWB) |
+
+#### STOVE_TIMER_BITMAP
+- **Description:** Accessibility modes 1 bitfield.
+
+| Bit | Bit mask | Meaning |
+| --- | --- | --- |
+| 0   | `0x01` | Auto-reset enabled |
+| 1-3 | `0x0e` | Sound and light preferences |
+| 4-6 | `0x70` | Stove timer value |
+| 7   | `0x80` | OK button resets timers |
+
+The Sound and light preferences value is interpreted as follows:
+
+| Value | Meaning |
+| --- | --- |
+| `0` | Normal |
+| `1` | Silent mode |
+| `2` | Visually impaired mode (Emits beeps every 10 seconds when stove is in use) |
+| `3` | Silent and blinkless |
+
+The Stove timer value is interpreted as follows:
+
+| Timer value | Minutes |
+| --- | --- |
+| `0` | 0 |
+| `1` | 10 |
+| `2` | 30 |
+| `3` | 45 |
+| `4` | 60 |
+| `5` | 180 |
+| `6` | 360 |
+| `7` | 720 |
+
+#### HW_FLAGS_1
+- **Description:** Hardware flags 1 bitfield.
+
+Note that the bits have inverted logic: a set bit means the feature is disabled.
+
+| Bit | Bit mask | Meaning |
+| --- | --- | --- |
+| 0 | `0x01` | Unknown |
+| 1 | `0x02` | ZMOD disabled |
+| 2 | `0x04` | Microphone disabled |
+
+#### AUX_MODE
+- **Description:** How should the auxiliary sensor be used.
+
+| Value | Meaning |
+| --- | --- |
+| 0x0 | DISABLED |
+| 0x1 | SIMPLE_NORMAL |
+| 0x2 | SIMPLE_INVERSE |
+
+#### BLE_TX_POWER
+- **Description:** BLE transmit power.
+
+#### MIU_LOCK_SETTINGS
+- **Description:** MIU lock settings bitfield.
+
+A bit set in one of the following positions indicates that the corresponding
+functionality is locked from change.
+
+
+| Bit | Bit mask | Flag |
+| --- | --- | --- |
+| 0 | `0x01` | INSTALLATION_POSITION_AND_STOVE_TYPE |
+| 1 | `0x02` | NEW_PCU_PAIRING |
+| 2 | `0x04` | NEW_OTHER_RCL2_PAIRING |
+| 3 | `0x08` | ACCESSIBILITY_SETTINGS |
+| 4 | `0x10` | WIFI_SETTINGS |
+| 5 | `0x20` | AQAL_SETTINGS |
+| 6 | `0x40` | NEW_BLUETOOTH_PAIRING |
+| 7 | `0x80` | NOT_USED_NOT_LOCKED |
+
+#### OVEN_TIMER_BITMAP
+- **Description:** Oven timer settings bitfield.
+
+| Bit | Bit mask | Meaning |
+| --- | --- | --- |
+| 0 | `0x01` | Temperature safe reset enabled |
+| 1-4 | `0x1e` | Unknown |
+| 5-7 | `0xe0` | Oven timer value |
+
+The Oven timer value is interpreted as follows:
+
+| Timer value | Minutes |
+| --- | --- |
+| `0` | 0 |
+| `1` | 30 |
+| `2` | 60 |
+| `3` | 120 |
+| `4` | 180 |
+| `5` | 360 |
+| `6` | 720 |
+| `7` | 1440 |
+
+#### WATER_LIMIT
+- **Description:** Water leak limit.
+
+If the value is between `1` and `0x7f`, it indicates the water leak detection
+is enabled, with the value gven by this byte.
+
+#### LOCKED_CLOCK_START
+- **Description:** Clock-based lock start time.
+
+Determines if the clock-based lock is used, starting at the given hour. This
+must be used in conjunction with LOCKED_CLOCK_END.
+
+| Bit | Bit mask | Meaning |
+| --- | --- | --- |
+| 0   | `0x01` | Unused |
+| 1-5 | `0x3e` | Lock hour (00-23) |
+| 6   | `0x40` | Reserved/unused |
+| 7   | `0x80` | Locked clock enabled |
+
+#### STOVE_TYPE
+- **Description:** Stove type.
+
+The stove type, according to this table.
+
+| Value | Stove type |
+| --- | --- |
+| 0  | AUTO_DETECT |
+| 2  | CERAMIC |
+| 3  | INDUCTION |
+| 4  | IRON |
+| 5  | COIL |
+| 6  | GAS |
+| 10 | DCKV_HOB_INDUCTION |
+| 11 | DCKV_HOB_CERAMIC |
+| 12 | DCKV_HOB_IRON |
+| 13 | DCKV_HOB_GAS |
+| 20 | DCKV_FRY_TOP_ELECTRIC |
+| 21 | DCKV_FRY_TOP_GAS |
+| 30 | DCKV_PRESS_GRILL |
+| 40 | DCKV_WOK_ELECTRIC |
+| 41 | DCKV_WOK_GAS |
+| 42 | DCKV_TAPPANYAKI_ELECTRIC |
+| 43 | DCKV_TAPPANYAKI_GAS |
+| 50 | DCKV_GRILL_ELECTRIC |
+| 51 | DCKV_GRILL_GAS |
+| 52 | DCKV_GRILL_CHAR |
+| 60 | DCKV_DEEP_FRYER |
+| 70 | DCKV_OVEN |
+| 71 | DCKV_PRESSURE_OVEN |
+| 72 | DCKV_CONVEYOR_OVEN |
+| 73 | DCKV_STEAM_OVEN |
+| 80 | DCKV_DISHWASHER |
+| 90 | DCKV_AQS |
+| 100 | DKCV_LARGE_POT |
+| 250 | DCKV_OTHER |
+
+#### GEN_INTEL_OPT
+- **Description:** Intelligent stove guard options bitfield.
+
+Note that bits 4 and 5 have inverted logic: a set bit means the feature is disabled.
+
+| Bit | Bit mask | Meaning |
+| --- | --- | --- |
+| 0-2 | `0x07` | Sleep mode value (bits 0-2) |
+| 3   | `0x08` | Unknown |
+| 4   | `0x10` | Intelligent stove timer disabled when set |
+| 5   | `0x20` | Intelligent oven timer disabled when set |
+| 6   | `0x40` | Unknown |
+| 7   | `0x80` | Smoldering detection with gas enabled |
+
+#### LOCKED_CLOCK_END
+- **Description:** Clock-based lock end time.
+
+Determines if the clock-based lock is used, starting at the given hour. This must
+be used in conjunction with LOCKED_CLOCK_START.
+
+| Bit | Bit mask | Meaning |
+| --- | --- | --- |
+| 0   | `0x01` | Unknown |
+| 1-5 | `0x3e` | Unlock hour (00-23) |
+| 6   | `0x40` | Unknown |
+| 7   | `0x80` | Locked clock enabled |
+
+#### BLE_SETTINGS
+- **Description:** BLE settings bitfield.
+
+| Bit | Bit mask | Meaning |
+| --- | --- | --- |
+| 0-6 | `0x7f` | Unknown |
+| 7   | `0x80` | Blinkless pairing |
+
+#### OVEN_CONNECTION_MODE
+- **Description:** Oven connection mode
+
+Oven connection mode, according to this table.
+
+| Value | Oven connection mode |
+| --- | --- |
+| 0 | AUTO_DETECT |
+| 1 | CONNECTED |
+| 2 | NOT_CONNECTED |
+
+#### SENSOR_HEIGHT_MANUAL_OVERRIDE
+- **Unit:** cm
+- **Description:** Install height.
+
+#### STOVE_WIDTH
+- **Unit:** cm
+- **Description:** Stove width.
+
+#### INSTALLATION_GUIDE_DONE
+- **Description:** Installation guide completed flag.
+
+#### LPC_MODE
+- **Description:** LPC mode.
+
+The value of this byte is a bit confusing. It seems to be a bitfield, but the bits are not
+set independently. Instead, the following combinations are used:
+
+When changing the high performance battery mode, the byte is switched between `0x01` (on) and `0x00` (off).
+When changing the high performance mains mode, the byte is switched between `0x02` (on) and `0x00` (off).
+When disabling the tVOC gas sensor, the byte is switched between `0x04` (on) and `0x02` (off).
+
+| Bit | Bit mask | Meaning |
+| --- | --- | --- |
+| 0 | `0x01` | Particle Sensor High Performance Mode (Battery Mode) |
+| 1 | `0x02` | Particle Sensor High Performance Mode (Mains Mode) |
+| 2 | `0x04` | Enable tVOC gas sensor |
+
+#### WIFI_HW_STATUS
+- **Description:** WiFi hardware status.
+
+Non-zero means WiFi hardware present.
+
+#### WIFI_SEND_IMMEDIATELY
+- **Description:** Cloud realtime notification bitfield.
+
+Which events to send immediately to the cloud. This is a bitfield that is interpreted according to the following table:
+
+| Bit | Bit mask | Feature |
+| --- | --- | --- |
+| 0 | `0x01` | Stove alarms |
+| 1 | `0x02` | Cooking |
+| 2 | `0x04` | Air quality |
+| 3 | `0x08` | Buttons |
+| 4 | `0x10` | Failures |
+| 5 | `0x20` | Water leaks |
+
+#### WIFI_SETTINGS
+- **Description:** WiFi settings bitfield.
+
+| Bit | Bit mask | Meaning |
+| --- | --- | --- |
+| 0   | `0x01` | WiFi enabled |
+| 1-3 | `0x0e` | Unknown mode |
+| 4-7 | `0xf0` | Unused |
+
+#### AQ_ALARMS_ENABLED
+- **Description:** Air quality alarms bitfield.
+
+What the guard will do on air quality alarms.
+
+| Bit | Bit mask | Meaning |
+| --- | --- | --- |
+| 0 | `0x01` | Beep |
+| 1 | `0x02` | Blink |
+| 2 | `0x04` | Send WiFi event |
+
+#### AQAL_TEMP_MIN
+- **Conversion:** temp = raw - 100
+- **Unit:** °C
+- **Description:** Air quality alarm limit minimum temperature.
+
+Sets the minimum limit of the ambient temperature air quality alarms. If 0,
+then the temperature alarm is disabled.
+
+#### AQAL_TEMP_MAX
+- **Conversion:** temp = raw - 100
+- **Description:** Air quality alarm limit maximum temperature.
+
+Sets the maximum limit of the ambient temperature air quality alarms. If 0,
+then the temperature alarm is disabled.
+
+#### AQAL_HUM_MIN
+- **Description:** Air quality alarm limit minimum humidity.
+
+Sets the minimum limit of the humidity air quality alarms. If 0, then the
+humidify alarm is disabled.
+
+#### AQAL_HUM_MAX
+- **Description:** Air quality alarm limit maximum humidity
+
+Sets the maximum limit of the humidity air quality alarms. If 0, then the
+humidify alarm is disabled.
+
+#### AQAL_PM_25MAX
+- **Conversion:** aq = raw * 5
+- **Description:** Air quality alarm limit maximum PM2.5.
+
+Sets the maximum limit of the PM2.5 air quality alarms. If 0, then the PM2.5
+alarm is disabled.
+
+#### AQAL_ECO_2MAX
+- **Conversion:** aq = (raw * 20) + 400
+- **Description:** Air quality alarm limit maximum eCO2.
+
+Sets the maximum limit of the eCO2 air quality alarms. If 0, then the eCO2
+alarm is disabled.
+
+#### AQAL_TVOC_MAX
+- **Conversion:** aq = raw * 200
+- **Description:** Air quality alarm limit maximum tVOC.
+
+Sets the maximum limit of the tVOC air quality alarms. If 0, then the tVOC
+alarm is disabled.
