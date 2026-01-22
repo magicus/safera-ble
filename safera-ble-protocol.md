@@ -945,7 +945,7 @@ information about the meaning of each byte can be found below the table.
 | `0x79` | `HOOD_VALVE_OP_MODE` |
 | `0x7a` | `HOOD_VALVE_DRIVE_TIME_MAX_OPEN` |
 | `0x7b` | `HOOD_VALVE_DRIVE_TIME_MAX_CLOSE` |
-| `0x7c` | `HOOD_VALVE_OPEN_MOTOR_STEPS` |
+| `0x7c` | `HOOD_VALVE_MOTOR_STEPS_AVAILABLE` |
 | `0x7d` | `HOOD_VALVE_ON_LIMIT` |
 | `0x7e` | `HOOD_VALVE_POST_LIMIT_DELAY` |
 | `0x80` | `HOOD_VALVE_CUR_LIMIT_CLOSE` |
@@ -1380,3 +1380,192 @@ alarm is disabled.
 
 Sets the maximum limit of the tVOC air quality alarms. If 0, then the tVOC
 alarm is disabled.
+
+#### WIFI_TX_POWER
+- **Description:** WiFi transmit power.
+
+#### HOOD_MOTOR1_SETTINGS
+- **Description:** Hood motor 1 settings.
+
+#### HOOD_MOTOR2_SETTINGS
+- **Description:** Hood motor 2 settings.
+
+| Bit | Bit mask | Meaning |
+| --- | --- | --- |
+| 0   | `0x01` | Unknown |
+| 1   | `0x02` | Analog output optimization enabled |
+| 2-7 | `0xfc` | Unknown |
+
+#### HOOD_MOTOR_AUTO_STEP_COOKING_MIN_MAX
+- **Description:** Hood motor auto step during active cooking.
+
+| Bit | Bit mask | Meaning |
+| --- | --- | --- |
+| 0-3 | `0x0f` | Auto step minimum value |
+| 4-7 | `0xf0` | Auto step maximum value |
+
+#### HOOD_MOTOR_AUTO_STEP_AFTER_VENTILATION_MIN_MAX
+- **Description:** Hood motor auto step for ventilation after cooking.
+
+| Bit | Bit mask | Meaning |
+| --- | --- | --- |
+| 0-3 | `0x0f` | Auto step minimum value |
+| 4-7 | `0xf0` | Auto step maximum value |
+
+#### HOOD_MOTOR_AUTO_STEP_NO_COOKING_MIN_MAX
+- **Description:** Hood motor auto step when not cooking.
+
+| Bit | Bit mask | Meaning |
+| --- | --- | --- |
+| 0-3 | `0x0f` | Auto step minimum value |
+| 4-7 | `0xf0` | Auto step maximum value |
+
+#### HOOD_MOTOR_SPEED_COUNT
+- **Description:** Number of hood motor speed steps.
+
+It indicates the maximum number of additional speed steps supported by the hood
+motors. (Currently this is always `6`, for speed 0-6.)
+
+#### HOOD_MOTOR1_SPEED0 - HOOD_MOTOR2_SPEED6
+- **Conversion:** percent = (raw * 100) / 255
+- **Description:** Hood motor 1/2 speed steps 0-6.
+
+The motor speed steps, from 0 to 6, for hood motors 1 and 2.
+
+#### HOOD_LIGHT_STEP_COUNT
+- **Description:** Number of hood light step count.
+
+It indicates the maximum number of additional light steps supported by the hood
+lights. (Currently this is always `4`, for step 0-4.)
+
+- **Description:** Hood light step count.
+
+#### HOOD_STEP1_BRIGHTNESS - HOOD_STEP4_BRIGHTNESS
+- **Conversion:** percent = (raw * 100) / 255
+- **Description:** Hood brightness steps 1 to 4.
+
+The brightness steps, from 1 to 4, for hood lights.
+
+#### HOOD_STEP1_COLOR_TEMPERATURE - HOOD_STEP4_COLOR_TEMPERATURE
+- **Conversion:** color_temp = ((raw / 255) * 2300) + 2700
+- **Unit:** K
+- **Description:** Hood color temperature steps 1 to 4.
+
+The color temperature steps, from 1 to 4, for hood lights.
+
+#### HOOD_LIGHT_AUTO_STEP_COOKING
+- **Description:** Hood light to use when cooking.
+
+#### HOOD_LIGHT_AUTO_STEP_AFTER_VENTILATION
+- **Description:** Hood light step to use for after ventilation.
+
+#### HOOD_LIGHT_AUTO_STEP_HUMAN_ACTIVITY
+- **Description:** Hood light set to use when human movement is detected nearby.
+
+#### HOOD_LIGHT_AUTO_STEP_NONE
+- **Description:** Hood light step to use when no activity is detected.
+
+#### HOOD_VALVE_OP_MODE
+- **Description:** Hood valve operation mode.
+
+| Value | Valve mode |
+| --- | --- |
+| 0 | INITIAL |
+| 1 | SIMPLE |
+| 2 | PWM |
+| 255 | DISABLED |
+
+#### HOOD_VALVE_MOTOR_STEPS_AVAILABLE
+- **Description:** Hood valve motor steps availability bitmask.
+
+| Bit | Bit mask | Meaning |
+| --- | --- | --- |
+| 0 | `0x01` | Motor step 0 enabled |
+| 1 | `0x02` | Motor step 1 enabled |
+| 2 | `0x04` | Motor step 2 enabled |
+| 3 | `0x08` | Motor step 3 enabled |
+| 4 | `0x10` | Motor step 4 enabled |
+| 5 | `0x20` | Motor step 5 enabled |
+
+#### HOOD_FAN_SENSITIVITY
+- **Description:** Hood fan sensitivity.
+
+#### HOOD_FAN_RAMP_DOWN_SPEED
+- **Description:** Hood fan ramp-down speed.
+
+#### HOOD_MAIN_TYPE
+- **Description:** Hood main type.
+
+#### HOOD_AUTO_MASTER_ENABLES
+- **Description:** Hood auto functionality master switch bitfield.
+
+| Bit | Bit mask | Flag |
+| --- | --- | --- |
+| 0 | `0x01` | MOTORS_AUTO_MASTER |
+| 1 | `0x02` | LIGHTS_AUTO_MASTER |
+
+#### HOOD_AUTO_SETTINGS1
+- **Description:** Hood auto settings bitfield.
+
+| Bit | Bit mask | Flag |
+| --- | --- | --- |
+| 0 | `0x01` | ALWAYS_SET_AUTO_AT_COOKING_START |
+| 1 | `0x02` | ALWAYS_SET_AUTO_AT_COOKING_STOP |
+| 2 | `0x04` | AQ_BASED_AFTER_VENTILATION_ENABLED |
+| 3 | `0x08` | AFTER_VENTILATION_MIN_ENABLED |
+| 4 | `0x10` | AFTER_VENTILATION_MAX_ENABLED |
+| 5 | `0x20` | SET_AUTO_LIGHTS_ON_AT_REBOOT |
+| 6 | `0x40` | SET_AUTO_MOTOR_ON_AT_REBOOT |
+
+#### HOOD_AUTO_SETTINGS2
+- **Description:** Hood auto settings 2.
+
+#### HOOD_AFTER_VENTILATION_MIN
+- **Unit:** minutes
+- **Description:** Hood after-ventilation minimum time.
+
+The minimum time the after ventilation fan will run, if the hood is not in AQ
+mode. For this to be active, the AQ_BASED_AFTER_VENTILATION_ENABLED bit in
+HOOD_AUTO_SETTINGS1 must not be set, and the AFTER_VENTILATION_MIN_ENABLED and
+AFTER_VENTILATION_MAX_ENABLED bits must be set.
+
+#### HOOD_AFTER_VENTILATION_MAX
+- **Unit:** minutes
+- **Description:** Hood after-ventilation maximum time.
+
+The maximum time the after ventilation fan will run, if the hood is not in AQ
+mode. For this to be active, the AQ_BASED_AFTER_VENTILATION_ENABLED bit in
+HOOD_AUTO_SETTINGS1 must not be set, and the AFTER_VENTILATION_MIN_ENABLED and
+AFTER_VENTILATION_MAX_ENABLED bits must be set.
+
+#### HOOD_GENERAL_SETTING1
+- **Description:** Hood general setting 1 bitfield.
+
+| Bit | Bit mask | Flag |
+| --- | --- | --- |
+| 0 | `0x01` | BOOST_MANUAL_ENABLED |
+| 1 | `0x02` | BOOST_AUTO_ENABLED |
+| 2 | `0x04` | STEPLESS_OUTPUT_ENABLED |
+
+#### HOOD_GENERAL_SETTING2
+- **Description:** Hood general setting 2 bitfield.
+
+| Bit | Bit mask | Flag |
+| --- | --- | --- |
+| 0 | `0x01` | ENABLE_PLUS_MINUS_LOCK |
+
+#### HOOD_LOCK_SETTINGS
+- **Description:** Hood lock settings bitfield.
+
+| Bit | Bit mask | Flag |
+| --- | --- | --- |
+| 0 | `0x01` | VENTILATION_PRESET |
+| 1 | `0x02` | VENTILATION_AUTO_MODE |
+| 2 | `0x04` | AFTER_VENTILATION |
+| 3 | `0x08` | VENTILATION_ADVANCED |
+| 4 | `0x10` | AUX |
+| 5 | `0x20` | LIGHT_PRESET |
+| 6 | `0x40` | LIGHT_AUTO_MODE |
+
+#### COUNT
+- **Description:** Number of bytes in the settings array.
