@@ -88,11 +88,11 @@ Documented, fully or partially:
 * `0000abd2-1212-efde-1523-785fef13d123` ("abd2"): GDT_DATA (BLE: Read, Write, Notify)
 * `0000abd3-1212-efde-1523-785fef13d123` ("abd3"): GDT_COMMAND (BLE: Read, Write)
 * `0000abd4-1212-efde-1523-785fef13d123` ("abd4"): DCV_SENSOR_REPORT (BLE: Read, Notify)
+* `0000dcba-1212-efde-1523-785fef13d123` ("dcba"): READ_SETTINGS (BLE: Read)
 
 Not yet documented:
 * `0000abcd-1212-efde-1523-785fef13d123` ("abcd"): LOG (BLE: Read, Notify)
 * `0000abce-1212-efde-1523-785fef13d123` ("abce"): VOC (BLE: Read, Notify)
-* `0000dcba-1212-efde-1523-785fef13d123` ("dcba"): READ_SETTINGS (BLE: Read)
 * `0000abba-1212-efde-1523-785fef13d123` ("abba"): WRITE_SETTINGS (BLE: Read, Write)
 * `0000dcbb-1212-efde-1523-785fef13d123` ("dcbb"): READ_CONFIG_BANK (BLE: Read)
 
@@ -572,63 +572,102 @@ normal usecase -- sends a new command with the given code and parameter.
 
 ### Command codes
 
-| Code (hex) | Command | Notes |
-| --- | --- | --- |
-| `0x1000` | SET_DAY_STATISTICS_DAY | Param is day number starting at 0 |
-| `0x1001` | FORGET_THIS_DEVICE | |
-| `0x1002` | BT_KEEP_ALIVE | Param value is unknown, only `0x3c` has been observed |
-| `0x1003` | FORCE_ALL_SENSORS_ON | Param value is unknown, only `0x3c` has been observed |
-| `0x1004` | CLEAR_SMART_COOKING_EVENT_LIST | Param is always 0 |
-| `0x1005` | SET_CLOCK_UNIX | Param is a Unix timestamp (32-bit unsigned integer) |
-| `0x1006` | SENSOR_BOOST_MODE_1H | |
-| `0x1007` | SET_PAN_TEMP_ALERT | |
-| `0x1008` | SET_TIMED_POWER_OFF | |
-| `0x1009` | SET_IMMEDIATE_POWER_OFF | Param is always 0 |
-| `0x100a` | SET_TIMEZONE | Param is a timezone offset in seconds, e.g. 3600 for +1 hour |
-| `0x100b` | SET_PCU_RADIO_CHANNEL | |
-| `0x100c` | START_RCL_2_PAIRING | |
-| `0x100d` | HA_8_SET_BITMASK | |
-| `0x100e` | HA_8_CLEAR_BITMASK | |
-| `0x100f` | SET_MIU_LOCK | |
-| `0x1010` | OPEN_MIU_LOCK | |
-| `0x1011` | HA_8_WRITE_BITMASK | |
-| `0x1012` | FORCE_PCU_NODE_INFO_REFRESH | |
-| `0x1013` | REQUEST_FAST_BLE_MODE | Param value is unknown, only `0xb4` has been observed |
-| `0x1014` | SET_MIU_RCL2_TX_POWER | |
-| `0x1015` | SET_MIU_BLE_TX_POWER | |
-| `0x1016` | SET_MIU_WIFI_TX_POWER | |
-| `0x1017` | SET_PCU_RCL2_TX_POWER | |
-| `0x1018` | IDENTIFY_DEVICE | |
-| `0x1019` | HUB_IDENTIFY_NODE | |
-| `0x101a` | HUB_DELETE_NODE | |
-| `0x101b` | CONFIG_READ_BANK | Param selects config bank to read, only 2 has been observed. It should be followed by READ_CONFIG_BANK ("dcbb") |
-| `0x101c` | PCU_CUR_CAL_START | |
-| `0x101d` | PCU_CUR_CAL_SELECT_OVEN | |
-| `0x101e` | PCU_CUR_CAL_SELECT_STOVE | |
-| `0x101f` | PCU_CUR_CAL_STOP | |
-| `0x1020` | CHILD_LOCK_ACTIVATE_IF_ENABLED | |
-| `0x1021` | STOVE_GUARD_TIMERS_CLEAR | |
-| `0x1022` | LTA_CLEAR_RESET | |
-| `0x1023` | ZMOD_DISABLE | |
-| `0x1024` | ZMOD_ENABLE | |
-| `0x1025` | REQUEST_LOG_DESC | |
-| `0x1026` | REQUEST_FACTORY_RESET | |
-| `0x1027` | DAYLOG_SENT_TO_CLOUD | |
-| `0x1028` | LPC_RESET | |
-| `0x1029` | EXT_FLASH_RESET | |
-| `0x102a` | EXCELITAS_RESET | |
-| `0x102b` | RCL2_SEEK_CHANNEL | |
-| `0x2001` | SET_HOOD_MOTOR_SPEED_STEP | |
-| `0x2002` | SET_HOOD_MOTOR1_SPEED_RAW | |
-| `0x2003` | SET_HOOD_MOTOR2_SPEED_RAW | |
-| `0x2004` | SET_HOOD_MOTOR_AUTO_MODE | |
-| `0x2005` | SET_HOOD_LIGHT_PRESET | |
-| `0x2006` | SET_HOOD_LIGHT_BRIGHTNESS | |
-| `0x2007` | SET_HOOD_LIGHT_TEMPERATURE | |
-| `0x2008` | SET_HOOD_LIGHT_AUTO_MODE | |
-| `0x2009` | SET_HOOD_FILTER_CHANGED | |
-| `0x200a` | SET_HOOD_LOCK | |
-| `0x200b` | OPEN_HOOD_LOCK | |
+These are the known device command codes. Some of the commands have additional
+documentation below, where argument and/or purpose is explained.
+
+| Code | Command |
+| --- | --- |
+| `0x1000` | SET_DAY_STATISTICS_DAY |
+| `0x1001` | FORGET_THIS_DEVICE |
+| `0x1002` | BT_KEEP_ALIVE |
+| `0x1003` | FORCE_ALL_SENSORS_ON |
+| `0x1004` | CLEAR_SMART_COOKING_EVENT_LIST |
+| `0x1005` | SET_CLOCK_UNIX |
+| `0x1006` | SENSOR_BOOST_MODE_1H |
+| `0x1007` | SET_PAN_TEMP_ALERT |
+| `0x1008` | SET_TIMED_POWER_OFF |
+| `0x1009` | SET_IMMEDIATE_POWER_OFF |
+| `0x100a` | SET_TIMEZONE |
+| `0x100b` | SET_PCU_RADIO_CHANNEL |
+| `0x100c` | START_RCL_2_PAIRING |
+| `0x100d` | HA_8_SET_BITMASK |
+| `0x100e` | HA_8_CLEAR_BITMASK |
+| `0x100f` | SET_MIU_LOCK |
+| `0x1010` | OPEN_MIU_LOCK |
+| `0x1011` | HA_8_WRITE_BITMASK |
+| `0x1012` | FORCE_PCU_NODE_INFO_REFRESH |
+| `0x1013` | REQUEST_FAST_BLE_MODE |
+| `0x1014` | SET_MIU_RCL2_TX_POWER |
+| `0x1015` | SET_MIU_BLE_TX_POWER |
+| `0x1016` | SET_MIU_WIFI_TX_POWER |
+| `0x1017` | SET_PCU_RCL2_TX_POWER |
+| `0x1018` | IDENTIFY_DEVICE |
+| `0x1019` | HUB_IDENTIFY_NODE |
+| `0x101a` | HUB_DELETE_NODE |
+| `0x101b` | CONFIG_READ_BANK |
+| `0x101c` | PCU_CUR_CAL_START |
+| `0x101d` | PCU_CUR_CAL_SELECT_OVEN |
+| `0x101e` | PCU_CUR_CAL_SELECT_STOVE |
+| `0x101f` | PCU_CUR_CAL_STOP |
+| `0x1020` | CHILD_LOCK_ACTIVATE_IF_ENABLED |
+| `0x1021` | STOVE_GUARD_TIMERS_CLEAR |
+| `0x1022` | LTA_CLEAR_RESET |
+| `0x1023` | ZMOD_DISABLE |
+| `0x1024` | ZMOD_ENABLE |
+| `0x1025` | REQUEST_LOG_DESC |
+| `0x1026` | REQUEST_FACTORY_RESET |
+| `0x1027` | DAYLOG_SENT_TO_CLOUD |
+| `0x1028` | LPC_RESET |
+| `0x1029` | EXT_FLASH_RESET |
+| `0x102a` | EXCELITAS_RESET |
+| `0x102b` | RCL2_SEEK_CHANNEL |
+| `0x2001` | SET_HOOD_MOTOR_SPEED_STEP |
+| `0x2002` | SET_HOOD_MOTOR1_SPEED_RAW |
+| `0x2003` | SET_HOOD_MOTOR2_SPEED_RAW |
+| `0x2004` | SET_HOOD_MOTOR_AUTO_MODE |
+| `0x2005` | SET_HOOD_LIGHT_PRESET |
+| `0x2006` | SET_HOOD_LIGHT_BRIGHTNESS |
+| `0x2007` | SET_HOOD_LIGHT_TEMPERATURE |
+| `0x2008` | SET_HOOD_LIGHT_AUTO_MODE |
+| `0x2009` | SET_HOOD_FILTER_CHANGED |
+| `0x200a` | SET_HOOD_LOCK |
+| `0x200b` | OPEN_HOOD_LOCK |
+
+#### SET_DAY_STATISTICS_DAY
+
+Param is day number starting at 0.
+
+#### BT_KEEP_ALIVE
+
+Param value is unknown, only `0x3c` has been observed.
+
+#### FORCE_ALL_SENSORS_ON
+
+Param value is unknown, only `0x3c` has been observed.
+
+#### CLEAR_SMART_COOKING_EVENT_LIST
+
+Param is always 0.
+
+#### SET_CLOCK_UNIX
+
+Param is a Unix timestamp (32-bit unsigned integer).
+
+#### SET_IMMEDIATE_POWER_OFF
+
+Param is always 0.
+
+#### SET_TIMEZONE
+
+Param is a timezone offset in seconds, e.g. 3600 for +1 hour.
+
+#### REQUEST_FAST_BLE_MODE
+
+Param value is unknown, only `0xb4` has been observed.
+
+#### CONFIG_READ_BANK
+
+Param selects config bank to read, only 2 has been observed. It should be followed by READ_CONFIG_BANK ("dcbb").
 
 ## Characteristic GDT_COMMAND ("abd3")
 
@@ -656,21 +695,40 @@ GDT likely refers to Google Android Data Transport API.
 
 ### GDT Command codes
 
-| Code (hex) | GDT Command | Notes |
-| --- | --- | --- |
+These are the known GDT command codes. Some of the commands have additional
+documentation below, where argument and/or purpose is explained.
+
+| Code | GDT Command |
+| --- | --- |
 | `0x00000000` | START_WIFI_SCAN |
 | `0x00000001` | STOP_WIFI_SCAN |
 | `0x00000002` | SET_WIFI_CREDENTIALS |
-| `0x00000003` | SET_DAY_STATISTICS_DAY_2 | Param is day number starting at 0 |
+| `0x00000003` | SET_DAY_STATISTICS_DAY_2 |
 | `0x00000004` | SEND_HA8_GROUP |
 | `0x00000005` | SEND_WIFI_CLOUD_TEST |
-| `0x00000006` | PCU_INFO | Param is always `0x00000000` |
-| `0x00000007` | RAW_PCU_REQ | Param is always `0x00000000` |
+| `0x00000006` | PCU_INFO |
+| `0x00000007` | RAW_PCU_REQ |
 | `0x00000008` | SET_DEVICE_NAME |
-| `0x00000009` | GET_HUB_NODE_NAMES | Param is always `0x00000000` |
+| `0x00000009` | GET_HUB_NODE_NAMES |
+
+#### SET_DAY_STATISTICS_DAY_2
+
+Param is day number starting at 0.
 
 It is not clear how or if the GDT command SET_DAY_STATISTICS_DAY_2 differs from
 the device command SET_DAY_STATISTICS_DAY.
+
+#### PCU_INFO
+
+Param is always `0x00000000`.
+
+#### RAW_PCU_REQ
+
+Param is always `0x00000000`.
+
+#### GET_HUB_NODE_NAMES
+
+Param is always `0x00000000`.
 
 ## Characteristic DAY_STATISTICS ("abdf")
 
@@ -1169,7 +1227,8 @@ The Oven timer value is interpreted as follows:
 - **Description:** Water leak limit.
 
 If the value is between `1` and `0x7f`, it indicates the water leak detection
-is enabled, with the value gven by this byte.
+is enabled, with the value gven by this byte. Toggling local water leak alarms
+in the app will set it to the default value of `0x4b`.
 
 #### LOCKED_CLOCK_START
 - **Description:** Clock-based lock start time.
@@ -1529,6 +1588,15 @@ mode. For this to be active, the AQ_BASED_AFTER_VENTILATION_ENABLED bit in
 HOOD_AUTO_SETTINGS1 must not be set, and the AFTER_VENTILATION_MIN_ENABLED and
 AFTER_VENTILATION_MAX_ENABLED bits must be set.
 
+Turning on after-ventilation AQ-based mode in the app will set this to the
+default value of `0x00`.
+
+Turning on after-ventilation fixed time in the app will set this to the default
+value of `0x1e`.
+
+Turning on after-ventilation minimal mode in the app will set this to the
+default value of `0x00`.
+
 #### HOOD_AFTER_VENTILATION_MAX
 - **Unit:** minutes
 - **Description:** Hood after-ventilation maximum time.
@@ -1537,6 +1605,15 @@ The maximum time the after ventilation fan will run, if the hood is not in AQ
 mode. For this to be active, the AQ_BASED_AFTER_VENTILATION_ENABLED bit in
 HOOD_AUTO_SETTINGS1 must not be set, and the AFTER_VENTILATION_MIN_ENABLED and
 AFTER_VENTILATION_MAX_ENABLED bits must be set.
+
+Turning on after-ventilation AQ-based mode in the app will set this to the
+default value of `0x78`.
+
+Turning on after-ventilation fixed time in the app will set this to the default
+value of `0x1e`.
+
+Turning on after-ventilation minimal mode in the app will set this to the
+default value of `0x00`.
 
 #### HOOD_GENERAL_SETTING1
 - **Description:** Hood general setting 1 bitfield.
