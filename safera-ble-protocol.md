@@ -661,6 +661,57 @@ Param is always 0.
 
 Param is a timezone offset in seconds, e.g. 3600 for +1 hour.
 
+#### HA_8_SET_BITMASK
+
+This command will turn on bits in a configuration value, according to a bitmask
+and a configuration index.
+
+The param is interpreted like this:
+
+| Offset | Size | Field |
+| --- | --- | --- |
+| 0 | 2 | Always `0x0000` |
+| 2 | 1 | Bitmask |
+| 3 | 1 | Configuration index |
+
+The configuration index is the same as the offset for the configuration in the
+offset table as specified in the READ_SETTINGS characteristic.
+
+#### HA_8_CLEAR_BITMASK
+
+This command will turn off bits in a configuration value, according to a
+bitmask and a configuration index. Note that a 1 in the bitmask means that the
+corresponding bit will set to 0 in the configuration value.
+
+The param is interpreted like this:
+
+| Offset | Size | Field |
+| --- | --- | --- |
+| 0 | 2 | Always `0x0000` |
+| 2 | 1 | Bitmask |
+| 3 | 1 | Configuration index |
+
+The configuration index is the same as the offset for the configuration in the
+offset table as specified in the READ_SETTINGS characteristic.
+
+#### HA_8_WRITE_BITMASK
+
+This command will write a value to a configuration value, according to a
+bitmask and a configuration index. Only the bits set in the bitmask are written
+from the value; other bits are left unchanged.
+
+The param is interpreted like this:
+
+| Offset | Size | Field |
+| --- | --- | --- |
+| 0 | 1 | Always `0x00` |
+| 1 | 1 | Value |
+| 2 | 1 | Bitmask |
+| 3 | 1 | Configuration index |
+
+The configuration index is the same as the offset for the configuration in the
+offset table as specified in the READ_SETTINGS characteristic.
+
 #### REQUEST_FAST_BLE_MODE
 
 Param value is unknown, only `0xb4` has been observed.
@@ -1336,6 +1387,9 @@ Oven connection mode, according to this table.
 
 #### INSTALLATION_GUIDE_DONE
 - **Description:** Installation guide completed flag.
+
+The value `0xff` is written to this field the installation guide has been
+completed.
 
 #### LPC_MODE
 - **Description:** LPC mode.
