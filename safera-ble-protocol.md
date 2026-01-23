@@ -1151,21 +1151,21 @@ the following layout:
 - **Description:** RCL2 transmit power (unit unknown).
 
 #### BUTTON1_SHORTCUT
-- **Description:** Shortcuts for button 1.
+- **Description:** Shortcut temperature for button 1.
 
-| Value | Meaning |
-| --- | --- |
-| 0 | Disabled |
-| 160 | Frying fish (160°C) |
+The temperature at which the button 1 shortcut sets the stove guard to
+notify on. 0 means the functionality is disabled.
+
+The app only allows setting it to 160, for "Frying fish (160°C)".
 
 #### BUTTON2_SHORTCUT
-- **Description:** Shortcuts for button 2.
+- **Description:** Shortcut temperature for button 2.
 
-| Value | Meaning |
-| --- | --- |
-| 0 | Disabled |
-| 175 | Frying a vegan steak (175°C) |
-| 190 | Frying a steak (190°C) |
+The temperature at which the button 2 shortcut sets the stove guard to
+notify on. 0 means the functionality is disabled.
+
+The app only allows setting it to 175 for "Frying a vegan steak (175°C)" and
+190 for "Frying a steak (190°C)".
 
 #### EXTRA_MODES_1
 - **Description:** Bitfield for extra modes.
