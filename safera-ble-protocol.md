@@ -89,11 +89,11 @@ Documented, fully or partially:
 * `0000abd3-1212-efde-1523-785fef13d123` ("abd3"): GDT_COMMAND (BLE: Read, Write)
 * `0000abd4-1212-efde-1523-785fef13d123` ("abd4"): DCV_SENSOR_REPORT (BLE: Read, Notify)
 * `0000dcba-1212-efde-1523-785fef13d123` ("dcba"): READ_SETTINGS (BLE: Read)
+* `0000abba-1212-efde-1523-785fef13d123` ("abba"): WRITE_SETTINGS (BLE: Read, Write)
 
 Not yet documented:
 * `0000abcd-1212-efde-1523-785fef13d123` ("abcd"): LOG (BLE: Read, Notify)
 * `0000abce-1212-efde-1523-785fef13d123` ("abce"): VOC (BLE: Read, Notify)
-* `0000abba-1212-efde-1523-785fef13d123` ("abba"): WRITE_SETTINGS (BLE: Read, Write)
 * `0000dcbb-1212-efde-1523-785fef13d123` ("dcbb"): READ_CONFIG_BANK (BLE: Read)
 
 The Safera device can also be coupled with functionality for DCV (Demand
@@ -420,8 +420,8 @@ subscribed to, it is notified when new events are logged by the device.
 
 ### Record layout
 
-Each EVENT_LOG payload begins with a 16-bit little-endian count, followed by
-that many fixed-size event entries.
+Each EVENT_LOG payload begins with a 16-bit count, followed by that many
+fixed-size event entries.
 
 | Offset | Size | Field |
 | --- | --- | --- |
@@ -480,7 +480,7 @@ Each `events[i]` entry (5 bytes) has:
 
 ## Characteristic CLOUD_WIFI_STATUS ("abd1")
 
-### Record layout (little endian)
+### Record layout
 
 | Offset | Size | Field |
 | --- | --- | --- |
@@ -921,12 +921,21 @@ is active or enabled.
 - **Size:** 8 bit unsigned
 - **Description:** Sensor side energy detect (an RSSI-like metric).
 
-
 ## Characteristic READ_SETTINGS ("dcba")
 
-READ_SETTINGS returns the device configuration as a raw byte array. The bytes
-have the following offsets and meanings. For some, but not all entries, more
-information about the meaning of each byte can be found below the table.
+READ_SETTINGS returns the device configuration as a raw byte array. Every
+possible configuration value has an index, which is used as offset in this
+array. The index value is also used to refer to this configuration in various
+DEVICE_COMMAND commands, such as HA_8_SET_BITMASK, HA_8_CLEAR_BITMASK, and
+HA_8_WRITE_BITMASK, and in the WRITE_SETTINGS characteristic.
+
+For some, but not all configuration indices, more information can be found
+below the table.
+
+### Record layout
+
+The READ_SETTINGS characteristic contains a fixed-size record of 201 bytes with
+the following layout:
 
 | Offset | Configuration name |
 | --- | --- |
@@ -1239,7 +1248,6 @@ Note that the bits have inverted logic: a set bit means the feature is disabled.
 
 A bit set in one of the following positions indicates that the corresponding
 functionality is locked from change.
-
 
 | Bit | Bit mask | Flag |
 | --- | --- | --- |
@@ -1700,3 +1708,24 @@ default value of `0x00`.
 
 #### COUNT
 - **Description:** Number of bytes in the settings array.
+
+## Characteristic WRITE_SETTINGS ("abba")
+
+WRITE_SETTINGS updates a single device configuration setting. See the device
+commands HA_8_SET_BITMASK, HA_8_CLEAR_BITMASK and HA_8_WRITE_BITMASK for
+alternative methods of changing only part of a configuration byte, in case of
+bitfields. The configuration index values are the same as in the READ_SETTINGS
+characteristic.
+
+Reading from this characteristic presumably returns the last written index and
+value.
+
+### Record layout
+
+The WRITE_SETTINGS characteristic contains a fixed-size record of 2 bytes with
+the following layout:
+
+| Offset | Size | Field |
+| --- | --- | --- |
+| 0 | 1 | Configuration index|
+| 1 | 1 | Value |
