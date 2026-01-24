@@ -980,7 +980,7 @@ the following layout:
 | `0x26` | `BLE_SETTINGS` |
 | `0x27` | `EXTRA_MODES_2` |
 | `0x28` | `OVEN_CONNECTION_MODE` |
-| `0x29` | `SENSOR_HEIGHT_MANUAL_OVERRIDE` |
+| `0x29` | `SENSOR_HEIGHT` |
 | `0x2a` | `STOVE_WIDTH` |
 | `0x2b` | `INSTALLATION_GUIDE_DONE` |
 | `0x2c` | `FACTORY_RESET_DONE` |
@@ -1009,10 +1009,10 @@ the following layout:
 | `0x43` | `AQAL_HUM_MIN` |
 | `0x44` | `AQAL_HUM_HYS` |
 | `0x45` | `AQAL_HUM_MAX` |
-| `0x46` | `AQAL_PM_25OK` |
-| `0x47` | `AQAL_PM_25MAX` |
-| `0x48` | `AQAL_ECO_2OK` |
-| `0x49` | `AQAL_ECO_2MAX` |
+| `0x46` | `AQAL_PM25_OK` |
+| `0x47` | `AQAL_PM25_MAX` |
+| `0x48` | `AQAL_ECO2_OK` |
+| `0x49` | `AQAL_ECO2_MAX` |
 | `0x4a` | `AQAL_TVOC_OK` |
 | `0x4b` | `AQAL_TVOC_MAX` |
 | `0x4c` | `SW_UPDATED_MAJOR` |
@@ -1386,7 +1386,7 @@ Oven connection mode, according to this table.
 | 1 | CONNECTED |
 | 2 | NOT_CONNECTED |
 
-#### SENSOR_HEIGHT_MANUAL_OVERRIDE
+#### SENSOR_HEIGHT
 - **Unit:** cm
 - **Description:** Install height.
 
@@ -1482,14 +1482,14 @@ humidify alarm is disabled.
 Sets the maximum limit of the humidity air quality alarms. If 0, then the
 humidify alarm is disabled.
 
-#### AQAL_PM_25MAX
+#### AQAL_PM25_MAX
 - **Conversion:** aq = raw * 5
 - **Description:** Air quality alarm limit maximum PM2.5.
 
 Sets the maximum limit of the PM2.5 air quality alarms. If 0, then the PM2.5
 alarm is disabled.
 
-#### AQAL_ECO_2MAX
+#### AQAL_ECO2_MAX
 - **Conversion:** aq = (raw * 20) + 400
 - **Description:** Air quality alarm limit maximum eCO2.
 
