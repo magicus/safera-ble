@@ -340,7 +340,7 @@ While the app will cut this value at 100%, the value of this field can go above
 
 #### unused_2
 - **Size:** 16 bit unsigned
-- **Description:** Unused. Always observed to be `0x0000`.
+- **Description:** Unused. Always observed to be `0x`.
 
 #### blec_command
 - **Size:** 8 bit unsigned
@@ -670,7 +670,7 @@ The param is interpreted like this:
 
 | Offset | Size | Field |
 | --- | --- | --- |
-| 0 | 2 | Always `0x0000` |
+| 0 | 2 | Always `0x` |
 | 2 | 1 | Bitmask |
 | 3 | 1 | Configuration index |
 
@@ -687,7 +687,7 @@ The param is interpreted like this:
 
 | Offset | Size | Field |
 | --- | --- | --- |
-| 0 | 2 | Always `0x0000` |
+| 0 | 2 | Always `0x` |
 | 2 | 1 | Bitmask |
 | 3 | 1 | Configuration index |
 
@@ -751,16 +751,16 @@ documentation below, where argument and/or purpose is explained.
 
 | Code | GDT Command |
 | --- | --- |
-| `0x00000000` | START_WIFI_SCAN |
-| `0x00000001` | STOP_WIFI_SCAN |
-| `0x00000002` | SET_WIFI_CREDENTIALS |
-| `0x00000003` | SET_DAY_STATISTICS_DAY_2 |
-| `0x00000004` | SEND_HA8_GROUP |
-| `0x00000005` | SEND_WIFI_CLOUD_TEST |
-| `0x00000006` | PCU_INFO |
-| `0x00000007` | RAW_PCU_REQ |
-| `0x00000008` | SET_DEVICE_NAME |
-| `0x00000009` | GET_HUB_NODE_NAMES |
+| `0x00` | START_WIFI_SCAN |
+| `0x01` | STOP_WIFI_SCAN |
+| `0x02` | SET_WIFI_CREDENTIALS |
+| `0x03` | SET_DAY_STATISTICS_DAY_2 |
+| `0x04` | SEND_HA8_GROUP |
+| `0x05` | SEND_WIFI_CLOUD_TEST |
+| `0x06` | PCU_INFO |
+| `0x07` | RAW_PCU_REQ |
+| `0x08` | SET_DEVICE_NAME |
+| `0x09` | GET_HUB_NODE_NAMES |
 
 #### SET_DAY_STATISTICS_DAY_2
 
@@ -771,15 +771,15 @@ the device command SET_DAY_STATISTICS_DAY.
 
 #### PCU_INFO
 
-Param is always `0x00000000`.
+Param is always `0x00`.
 
 #### RAW_PCU_REQ
 
-Param is always `0x00000000`.
+Param is always `0x00`.
 
 #### GET_HUB_NODE_NAMES
 
-Param is always `0x00000000`.
+Param is always `0x00`.
 
 ## Characteristic DAY_STATISTICS ("abdf")
 
